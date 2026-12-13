@@ -210,7 +210,11 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
         }
 
         if (id == R.id.menu_weather) {
-            Toast.makeText(this, "przycisk", Toast.LENGTH_SHORT).show();
+            if (lastLocation == null) {
+                Toast.makeText(this, R.string.location_unavailable, Toast.LENGTH_SHORT).show();
+            } else {
+                startActivity(MyWeather.forLocation(this, lastLocation));
+            }
             return true;
         }
 

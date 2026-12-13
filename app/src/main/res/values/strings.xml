@@ -8,10 +8,34 @@
     <string name="rail_sms">SMS</string>
     <string name="rail_save_map">Zapisz</string>
     <string name="rail_share">Udostępnij</string>
-    <string name="menu_action_pending">Funkcja w przygotowaniu</string>
     <string name="location_unavailable">Poczekaj na odczyt lokalizacji.</string>
     <string name="sms_app_unavailable">Brak aplikacji do obsługi SMS.</string>
     <string name="map_saved">Obraz mapy zapisany w galerii.</string>
     <string name="map_save_failed">Nie udało się zapisać obrazu mapy.</string>
     <string name="map_save_permission_denied">Brak uprawnienia do zapisu obrazu mapy.</string>
+    <string name="weather_back">Wróć do mapy</string>
+    <string name="weather_key_required">Wpisz klucz API OpenWeather, aby pobrać pogodę.</string>
+    <string name="weather_set_key">Ustaw klucz API</string>
+    <string name="weather_save_key">Zapisz klucz</string>
+    <string name="weather_key_hint">Klucz API OpenWeather</string>
+    <string name="weather_key_rejected">OpenWeather odrzucił klucz. Sprawdź, czy jest poprawny i aktywny.</string>
+    <string name="weather_limit">Osiągnięto limit zapytań OpenWeather. Spróbuj później.</string>
+    <string name="weather_loading">Pobieranie pogody…</string>
+    <string name="weather_failed">Nie udało się pobrać pogody. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="weather_retry">Spróbuj ponownie</string>
+    <string name="weather_current_location">Bieżąca lokalizacja</string>
+    <string name="weather_place">%1$s, %2$s</string>
+    <string name="weather_updated_value">Aktualizacja %1$s</string>
+    <string name="weather_celsius">%1$.1f °C</string>
+    <string name="weather_range_value">Min. %1$s · Maks. %2$s</string>
+    <string name="weather_sunrise_value">Wschód słońca\n%1$s</string>
+    <string name="weather_sunset_value">Zachód słońca\n%1$s</string>
+    <string name="weather_wind_value">Wiatr\n%1$s</string>
+    <string name="weather_pressure_value">Ciśnienie\n%1$s</string>
+    <string name="weather_humidity_value">Wilgotność\n%1$s</string>
+    <string name="weather_meters_per_second">%1$.1f m/s</string>
+    <string name="weather_hectopascals">%1$d hPa</string>
+    <string name="weather_percent">%1$d%%</string>
+    <string name="weather_missing">—</string>
+    <string name="weather_source">Dane pogodowe od <a href="https://openweathermap.org/">OpenWeather</a></string>
 </resources>
