@@ -17,4 +17,9 @@
         android:title="@string/menu_share"
         app:showAsAction="never" />
 
+    <item
+        android:id="@+id/menu_weather"
+        android:title="@string/menu_weather"
+        app:showAsAction="never" />
+
 </menu>

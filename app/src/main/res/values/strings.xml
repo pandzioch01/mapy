@@ -1,7 +1,17 @@
 <resources>
     <string name="app_name">mapa</string>
+    <string name="map_title">GPS Maps</string>
     <string name="menu_sms">Wyślij SMS ze współrzędnymi</string>
     <string name="menu_save_map">Zapisz obraz mapy</string>
     <string name="menu_share">Udostępnij lokalizację</string>
+    <string name="menu_weather">Pogoda</string>
+    <string name="rail_sms">SMS</string>
+    <string name="rail_save_map">Zapisz</string>
+    <string name="rail_share">Udostępnij</string>
     <string name="menu_action_pending">Funkcja w przygotowaniu</string>
+    <string name="location_unavailable">Poczekaj na odczyt lokalizacji.</string>
+    <string name="sms_app_unavailable">Brak aplikacji do obsługi SMS.</string>
+    <string name="map_saved">Obraz mapy zapisany w galerii.</string>
+    <string name="map_save_failed">Nie udało się zapisać obrazu mapy.</string>
+    <string name="map_save_permission_denied">Brak uprawnienia do zapisu obrazu mapy.</string>
 </resources>

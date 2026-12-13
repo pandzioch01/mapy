@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@id/menu_sms"
+        android:icon="@drawable/ic_rail_add"
+        android:title="@string/rail_sms"
+        app:contentDescription="@string/menu_sms" />
+
+    <item
+        android:id="@id/menu_save_map"
+        android:icon="@drawable/ic_rail_save"
+        android:title="@string/rail_save_map"
+        app:contentDescription="@string/menu_save_map" />
+
+    <item
+        android:id="@id/menu_share"
+        android:icon="@drawable/ic_rail_share"
+        android:title="@string/rail_share"
+        app:contentDescription="@string/menu_share" />
+
+    <item
+        android:id="@id/menu_weather"
+        android:icon="@drawable/ic_rail_up"
+        android:title="@string/menu_weather" />
+
+</menu>

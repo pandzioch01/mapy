@@ -1,8 +1,12 @@
 package com.example.mapa;
 
 import android.Manifest;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.location.Criteria;
 import android.location.Location;
@@ -12,7 +16,10 @@ import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.TextView;
@@ -29,6 +36,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
+import com.google.android.material.navigationrail.NavigationRailView;
+
 import org.osmdroid.config.Configuration;
 import org.osmdroid.tileprovider.tilesource.XYTileSource;
 import org.osmdroid.util.GeoPoint;
@@ -36,6 +45,7 @@ import org.osmdroid.views.MapView;
 import org.osmdroid.views.overlay.Marker;
 import org.osmdroid.api.IMapController;
 
+import java.io.IOException;
 import java.util.Locale;
 import java.util.Map;
 
@@ -53,11 +63,10 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
     private MapView map;
     private IMapController mapController;
     private Marker marker;
+    private boolean savingMapImage;
 
     private LocationManager locationManager;
-
-    private double latitudeD;
-    private double longitudeD;
+    private Location lastLocation;
 
     private String provider;
 
@@ -86,6 +95,15 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
                     }
             );
 
+    private final ActivityResultLauncher<String> requestStoragePermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) {
+                    saveMapImage();
+                } else {
+                    Toast.makeText(this, R.string.map_save_permission_denied, Toast.LENGTH_SHORT).show();
+                }
+            });
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -99,6 +117,8 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
             return insets;
         });
         setSupportActionBar(findViewById(R.id.toolbar));
+        NavigationRailView navigationRail = findViewById(R.id.navigation_rail);
+        navigationRail.setOnItemSelectedListener(item -> handleMenuAction(item.getItemId()));
 
         latitude = findViewById(R.id.latitude);
         longitude = findViewById(R.id.longitude);
@@ -175,13 +195,101 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        int id = item.getItemId();
-        if (id == R.id.menu_sms || id == R.id.menu_save_map || id == R.id.menu_share) {
-            Toast.makeText(this, R.string.menu_action_pending, Toast.LENGTH_SHORT).show();
+        return handleMenuAction(item.getItemId()) || super.onOptionsItemSelected(item);
+    }
+
+    private boolean handleMenuAction(int id) {
+        if (id == R.id.menu_sms || id == R.id.menu_share) {
+            shareLocation(id == R.id.menu_sms);
             return true;
         }
 
-        return super.onOptionsItemSelected(item);
+        if (id == R.id.menu_save_map) {
+            requestMapImageSave();
+            return true;
+        }
+
+        if (id == R.id.menu_weather) {
+            Toast.makeText(this, "przycisk", Toast.LENGTH_SHORT).show();
+            return true;
+        }
+
+        return false;
+    }
+
+    private void shareLocation(boolean asSms) {
+        if (lastLocation == null) {
+            Toast.makeText(this, R.string.location_unavailable, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String coordinates = lastLocation.getLongitude() + " " + lastLocation.getLatitude();
+        if (asSms) {
+            composeLocationSms(coordinates);
+            return;
+        }
+
+        Intent shareIntent = new Intent(Intent.ACTION_SEND)
+                .setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, coordinates);
+        startActivity(Intent.createChooser(shareIntent, null));
+    }
+
+    private void composeLocationSms(String coordinates) {
+        Intent smsIntent = new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:"));
+        smsIntent.putExtra("sms_body", coordinates);
+
+        try {
+            startActivity(smsIntent);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, R.string.sms_app_unavailable, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void requestMapImageSave() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q && ActivityCompat.checkSelfPermission(
+                this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            requestStoragePermissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+            return;
+        }
+
+        saveMapImage();
+    }
+
+    private void saveMapImage() {
+        if (savingMapImage) {
+            return;
+        }
+
+        int width = map.getWidth();
+        int height = map.getHeight();
+        if (width <= 0 || height <= 0) {
+            Toast.makeText(this, R.string.map_save_failed, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Bitmap image = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        map.draw(new Canvas(image));
+        savingMapImage = true;
+
+        Context context = getApplicationContext();
+        new Thread(() -> {
+            boolean saved = false;
+            try {
+                MapImageStorage.save(context, image);
+                saved = true;
+            } catch (IOException | RuntimeException e) {
+                Log.e("MapImageStorage", "Unable to save map image", e);
+            } finally {
+                image.recycle();
+            }
+
+            int message = saved ? R.string.map_saved : R.string.map_save_failed;
+            runOnUiThread(() -> {
+                savingMapImage = false;
+                Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
+            });
+        }, "save-map-image").start();
     }
 
     private boolean hasLocationPermission() {
@@ -244,8 +352,9 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
     }
 
     private void updateMap(Location location) {
-        latitudeD = location.getLatitude();
-        longitudeD = location.getLongitude();
+        lastLocation = location;
+        double latitudeD = location.getLatitude();
+        double longitudeD = location.getLongitude();
 
         latitude.setText(String.format(Locale.getDefault(), "Latitude: %.6f", latitudeD));
         longitude.setText(String.format(Locale.getDefault(), "Longitude: %.6f", longitudeD));
