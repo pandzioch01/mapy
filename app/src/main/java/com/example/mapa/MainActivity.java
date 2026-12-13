@@ -163,7 +163,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener 
         marker = new Marker(map);
         marker.setTitle("Moja lokalizacja");
         marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
-//        marker.setIcon(getResources().getDrawable(R.drawable.pointer));
+        marker.setIcon(getDrawable(R.drawable.ic_location_marker));
         map.getOverlays().add(marker);
 
         swipeRefreshLayout.setOnRefreshListener(() -> {
