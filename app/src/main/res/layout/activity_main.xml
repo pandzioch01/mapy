@@ -1,82 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/swipeRefreshLayout"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="10dp">
+        android:layout_height="?attr/actionBarSize" />
 
-        <TextView
-            android:id="@+id/latitude"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Latitude: --"
-            android:textSize="16sp"
-            android:padding="4dp" />
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshLayout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <TextView
-            android:id="@+id/longitude"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Longitude: --"
-            android:textSize="16sp"
-            android:padding="4dp" />
-
-        <TextView
-            android:id="@+id/text_gps"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="GPS: sprawdzanie..."
-            android:textSize="14sp"
-            android:padding="4dp" />
-
-        <TextView
-            android:id="@+id/text_network"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Internet: sprawdzanie..."
-            android:textSize="14sp"
-            android:padding="4dp" />
-
-        <TextView
-            android:id="@+id/bestprovider"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Best provider: --"
-            android:padding="4dp" />
-
-        <org.osmdroid.views.MapView
-            android:id="@+id/map"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Historia lokalizacji:"
-            android:textStyle="bold"
-            android:textSize="16sp"
-            android:padding="5dp" />
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="100dp">
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="10dp">
 
             <TextView
-                android:id="@+id/archivaldata"
+                android:id="@+id/latitude"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Brak odczytów"
-                android:textSize="13sp" />
+                android:text="Latitude: --"
+                android:textSize="16sp"
+                android:padding="4dp" />
 
-        </ScrollView>
+            <TextView
+                android:id="@+id/longitude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Longitude: --"
+                android:textSize="16sp"
+                android:padding="4dp" />
 
-    </LinearLayout>
+            <TextView
+                android:id="@+id/text_gps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="GPS: sprawdzanie..."
+                android:textSize="14sp"
+                android:padding="4dp" />
 
-</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+            <TextView
+                android:id="@+id/text_network"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Internet: sprawdzanie..."
+                android:textSize="14sp"
+                android:padding="4dp" />
+
+            <TextView
+                android:id="@+id/bestprovider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Best provider: --"
+                android:padding="4dp" />
+
+            <org.osmdroid.views.MapView
+                android:id="@+id/map"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Historia lokalizacji:"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:padding="5dp" />
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="100dp">
+
+                <TextView
+                    android:id="@+id/archivaldata"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Brak odczytów"
+                    android:textSize="13sp" />
+
+            </ScrollView>
+        </LinearLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

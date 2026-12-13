@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">mapa</string>
+    <string name="menu_sms">Wyślij SMS ze współrzędnymi</string>
+    <string name="menu_save_map">Zapisz obraz mapy</string>
+    <string name="menu_share">Udostępnij lokalizację</string>
+    <string name="menu_action_pending">Funkcja w przygotowaniu</string>
 </resources>
